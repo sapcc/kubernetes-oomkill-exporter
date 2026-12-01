@@ -55,6 +55,7 @@ FROM alpine:3.24
 RUN apk upgrade --no-cache --no-progress \
   && apk del --no-cache --no-progress apk-tools musl-utils
 
+COPY --from=builder /usr/local/share/ca-certificates/ /usr/local/share/ca-certificates/
 COPY --from=builder /etc/ssl/certs/ /etc/ssl/certs/
 COPY --from=builder /etc/ssl/cert.pem /etc/ssl/cert.pem
 COPY --from=builder /pkg/ /usr/
